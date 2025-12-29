@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 ULTIMATE Healthcare Q&A - FULL INTERACTIVE</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ULTIMATE FLOWING BACKGROUND */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: 
+                linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab, #667eea, #764ba2, #f093fb, #f5576c),
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%);
+            background-size: 800% 800%, 100px 100px, 150px 150px;
+            animation: ultimateFlow 25s ease infinite;
+        }
+
+        @keyframes ultimateFlow {
+            0% { background-position: 0% 50%, 0% 0%, 0% 0%; }
+            25% { background-position: 100% 50%, 50px 50px, 75px 75px; }
+            50% { background-position: 100% 100%, 100px 100px, 150px 150px; }
+            75% { background-position: 0% 100%, 150px 150px, 225px 225px; }
+            100% { background-position: 0% 50%, 200px 200px, 300px 300px; }
+        }
+
+        /* ROTATING FLOATING HEALTH IMAGES */
+        .floating-health {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        .health-float {
+            position: absolute;
+            opacity: 0.12;
+            width: 70px; height: 70px;
+            animation: floatRotateScale 30s infinite linear;
+            border-radius: 15px;
+            background-size: cover !important;
+        }
+
+        /* UNIQUE HEALTH IMAGES */
+        .stethoscope { 
+            background: linear-gradient(45deg, #fff, #f0f0f0); 
+            clip-path: ellipse(60% 50% at 50% 50%);
+            top: 10%; left: 15%; animation-delay: 0s; 
+        }
+        .heart-rate { 
+            background: linear-gradient(-45deg, #ff4757, #ff6b6b); 
+            clip-path: polygon(20% 0%, 80% 0%, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
+            top: 60%; right: 20%; animation-delay: 7s; 
+        }
+        .dna-spiral { 
+            background: repeating-linear-gradient(45deg, #00b894, #00b894 10px, #fff 10px, #fff 20px);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            top: 25%; right: 10%; animation-delay: 14s; 
+        }
+        .ambulance { 
+            background: linear-gradient(90deg, #ff6b6b 0%, #ffe66d 30%, #ff6b6b 70%);
+            clip-path: polygon(0% 20%, 100% 20%, 100% 80%, 70% 80%, 70% 100%, 30% 100%, 30% 80%, 0% 80%);
+            top: 70%; left: 20%; animation-delay: 21s; 
+        }
+        .pill-bottle { 
+            background: linear-gradient(135deg, #55a3ff, #00b894);
+            border-radius: 25px 25px 5px 5px;
+            top: 40%; left: 75%; animation-delay: 4s; 
+        }
+
+        @keyframes floatRotateScale {
+            0% { 
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.7); 
+                opacity: 0; 
+            }
+            10% { opacity: 0.12; }
+            25% { transform: translateY(70vh) translateX(-50px) rotate(90deg) scale(1.1); }
+            50% { transform: translateY(40vh) translateX(80px) rotate(180deg) scale(0.9); }
+            75% { transform: translateY(10vh) translateX(-30px) rotate(270deg) scale(1.3); }
+            90% { opacity: 0.12; }
+            100% { 
+                transform: translateY(-100px) translateX(50px) rotate(360deg) scale(0.7); 
+                opacity: 0; 
+            }
+        }
+
+        .container {
+            max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem;
+            position: relative; z-index: 10;
+        }
+
+        .header {
+            text-align: center; color: white; margin-bottom: 4rem;
+            animation: glowIn 2s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3rem; margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f8f9ff, #fff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255,255,255,0.6);
+            letter-spacing: 2px;
+        }
+
+        @keyframes glowIn {
+            0% { transform: scale(0.5) translateY(-50px); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* FAQ CARDS - FULLY INTERACTIVE */
+        .faq-grid { display: grid; gap: 2rem; }
+
+        .faq-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .faq-card:hover {
+            transform: translateY(-20px) rotateX(5deg) scale(1.03);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .question-section {
+            padding: 2.5rem 3rem;
+            color: white; font-size: 1.3rem; font-weight: 700;
+            display: flex; justify-content: space-between; align-items: center;
+            position: relative; z-index: 2;
+            transition: all 0.5s ease;
+        }
+
+        /* UNIQUE HEALTH GRADIENTS */
+        .q1 { background: linear-gradient(135deg, #ff6b6b, #ee5a52, #ff4757); }
+        .q2 { background: linear-gradient(135deg, #4ecdc4, #44a08d, #26a69a); }
+        .q3 { background: linear-gradient(135deg, #45b7d1, #96c93d, #66bb6a); }
+        .q4 { background: linear-gradient(135deg, #f9ca24, #f0932b, #ff8f00); }
+        .q5 { background: linear-gradient(135deg, #a8edea, #fed6e3, #ffcccb); }
+
+        .question-icon {
+            width: 65px; height: 65px; background: rgba(255,255,255,0.3);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin-right: 1.5rem; transition: all 0.5s ease;
+            backdrop-filter: blur(15px); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .faq-card:hover .question-icon {
+            transform: scale(1.2) rotate(360deg);
+            background: rgba(255,255,255,0.6); box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .arrow {
+            font-size: 2rem; transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .faq-card.active .arrow { transform: rotate(180deg) scale(1.3); }
+
+        /* ANSWER - PERFECTLY WORKING */
+        .answer-section {
+            max-height: 0; overflow: hidden;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 3rem; transform: translateY(30px); opacity: 0;
+        }
+
+        .answer-section.active {
+            max-height: 500px; padding: 2.5rem 3rem;
+            transform: translateY(0); opacity: 1;
+        }
+
+        .answer-section p {
+            color: #333; font-size: 1.2rem; line-height: 1.8; margin: 0;
+        }
+
+        /* ACTIVE CARD GLOW */
+        .faq-card.active {
+            transform: translateY(-35px) scale(1.08) !important;
+            box-shadow: 0 60px 120px rgba(0,0,0,0.5);
+            border-color: #fff;
+        }
+
+        .faq-card.active::before {
+            content: ''; position: absolute; top: -4px; left: -4px; right: -4px; bottom: -4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #ff6b6b);
+            border-radius: 34px; z-index: -1; animation: rotateGlow 4s linear infinite;
+            filter: blur(10px); opacity: 0.9;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* LOADING SCREEN */
+        .loading {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5);
+            display: flex; align-items: center; justify-content: center; z-index: 10000;
+            transition: opacity 1.2s ease;
+        }
+        .loading.hidden { opacity: 0; pointer-events: none; }
+        .spinner {
+            width: 90px; height: 90px; border: 6px solid rgba(255,255,255,0.3);
+            border-top: 6px solid white; border-radius: 50%;
+            animation: spinGlow 1.5s linear infinite;
+        }
+        @keyframes spinGlow {
+            0% { transform: rotate(0deg); box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 40px rgba(255,255,255,0.8); }
+            100% { transform: rotate(360deg); box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.3rem; }
+            .question-section { padding: 2rem 2rem; font-size: 1.2rem; }
+            .health-float { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- EPIC LOADING SCREEN -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- ULTIMATE ANIMATED BACKGROUND -->
+    <div class="bg-animation"></div>
+
+    <!-- 5 ROTATING HEALTH IMAGES -->
+    <div class="floating-health">
+        <div class="health-float stethoscope"></div>
+        <div class="health-float heart-rate"></div>
+        <div class="health-float dna-spiral"></div>
+        <div class="health-float ambulance"></div>
+        <div class="health-float pill-bottle"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>🌟 Future of Healthcare Revolution</h1>
+            <p>Click questions for mind-blowing medical innovations</p>
+        </header>
+
+        <div class="faq-grid">
+            <div class="faq-card">
+                <div class="question-section q1">
+                    <span>🤖 AI Revolution in Diagnostics</span>
+                    <div>
+                        <span class="question-icon">🧠</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="answer-section">
+                    <p>AI analyzes medical images 94% faster than humans with superior accuracy. Detects cancers earlier and predicts diseases from wearable data before symptoms appear.</p>
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="question-section q2">
+                    <span>📱 Telemedicine by 2030</span>
+                    <div>
+                        <span class="question-icon">📹</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="answer-section">
+                    <p>Telemedicine handles 50%+ of routine consultations globally. VR checkups and AI triage bring specialist care to remote areas 24/7.</p>
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="question-section q3">
+                    <span>⌚ Wearables & Prevention</span>
+                    <div>
+                        <span class="question-icon">💓</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="answer-section">
+                    <p>Wearables prevent 30% of chronic diseases. Smartwatches predict heart events 7 days in advance with 92% accuracy through continuous monitoring.</p>
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="question-section q4">
+                    <span>🖨️ 3D Printing Organs</span>
+                    <div>
+                        <span class="question-icon">🦴</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="answer-section">
+                    <p>3D-printed organs eliminate transplant waitlists. Custom prosthetics cost 70% less, fit perfectly, reducing recovery time by 50%.</p>
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="question-section q5">
+                    <span>🧬 Personalized Medicine</span>
+                    <div>
+                        <span class="question-icon">🧪</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                </div>
+                <div class="answer-section">
+                    <p>DNA-tailored treatments boost success rates from 50% to 85%. Genetic prescriptions minimize side effects and maximize effectiveness.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PERFECT LOADING
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('loading').classList.add('hidden'), 3000);
+        });
+
+        // ULTIMATE INTERACTIVE FAQ
+        document.querySelectorAll('.faq-card').forEach(card => {
+            const question = card.querySelector('.question-section');
+            const answer = card.querySelector('.answer-section');
+            const arrow = card.querySelector('.arrow');
+
+            question.addEventListener('click', () => {
+                const isActive = card.classList.contains('active');
+
+                // Close all
+                document.querySelectorAll('.faq-card').forEach(c => {
+                    c.classList.remove('active');
+                    c.querySelector('.answer-section').classList.remove('active');
+                });
+
+                // Toggle current
+                if (!isActive) {
+                    card.classList.add('active');
+                    answer.classList.add('active');
+                    
+                    // Bounce effect
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(-35px) scale(1.08)';
+                    }, 100);
+                }
+            });
+
+            // Mobile touch
+            question.addEventListener('touchend', e => {
+                if (e.cancelable) e.preventDefault();
+                question.click();
+            });
+        });
+
+        // Parallax + mouse follow
+        document.addEventListener('mousemove', e => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            document.querySelectorAll('.health-float').forEach((item, i) => {
+                const speed = (i + 1) * 0.02;
+                item.style.transform += ` translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
